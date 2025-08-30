@@ -9,10 +9,10 @@ cover.addEventListener("animationend", () => {
 });
 
 function rotateBtn() {
-    btn.style.animation = "rotateBtn 5s linear 1";
+    btn.style.animation = "rotateBtn 2s linear 1";
 }
 function rotateCover() {
-  cover.style.animation = "rotateCover 5s linear 1";
+  cover.style.animation = "rotateCover 2s linear 1";
   //   cover.style.top = "280px";
   cover.classList.add("rotate");
   cover.style.left = "529px";
