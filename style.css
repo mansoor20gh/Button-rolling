@@ -1,0 +1,152 @@
+body {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  align-content: center;
+  height: 99%;
+  background-color: var(--backgroundColor);
+}
+html {
+  height: 99%;
+}
+:root {
+  --backgroundColor: #1e1e1e;
+  --color: #e9e3dc;
+  --backgroundBox: #b3a0cd;
+  --greenBox: #d1ef53;
+  --fontFamily: "Bowlby One", sans-serif;
+  --weight: bold;
+  --sizeLogo: 4.4vw;
+  --sizeTitleAbout: 2vw;
+  --leftCover: 288px;
+  --leftRoll: 0px;
+}
+#join-btn {
+  background-color: var(--backgroundBox);
+  border: 1px solid var(--color);
+  font-family: var(--fontFamily);
+  z-index: -1;
+  border-radius: 0.5vw;
+  width: 20rem;
+  padding: 0.5vw 0.5vw 0.5vw 0.5vw;
+  text-align: right;
+  color: var(--backgroundColor);
+  cursor: pointer;
+  transition: all 5s linear;
+  position: relative;
+}
+#one {
+  display: inline-block;
+  top: 10px;
+  left: var(--leftRoll);
+  width: 20px;
+  height: 20px;
+  border: 1px solid var(--color);
+  background: var(--backgroundBox);
+  border-radius: 50%;
+  box-shadow: 0px -18px 0px var(--backgroundBox);
+  z-index: 10000;
+  position: absolute;
+  animation: move 10s ease forwards 1;
+}
+#one::before {
+  content: " ";
+  position: absolute;
+  top: 5.3px;
+  left: 5.3px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--backgroundColor);
+}
+#one::after {
+  content: " ";
+  left: 1px;
+  top: -19px;
+  position: absolute;
+  width: 20.5px;
+  height: 21px;
+  border-top: 2px solid var(--color);
+  border-radius: 50%;
+  transition: all 5s linear;
+}
+#cover {
+  left: var(--leftCover);
+  display: block;
+  width: 20rem;
+  height: 51px;
+  /* background: red; */
+  background: var(--backgroundColor);
+  z-index: 999;
+  position: absolute;
+  animation: hide 10s ease forwards 1;
+}
+#cover::after {
+  content: " ";
+  transform: rotate(-18deg);
+  left: 316px;
+  top: 33px;
+  border-radius: 50%;
+  width: 10px;
+  height: 10px;
+  background: var(--backgroundColor);
+  position: absolute;
+  clip-path: polygon(
+    50% 0%,
+    53% 23%,
+    60% 58%,
+    78% 84%,
+    100% 100%,
+    50% 100%,
+    0 100%,
+    0% 70%,
+    0% 35%,
+    0 0
+  );
+}
+@keyframes move {
+  10% {
+    left: var(--leftRoll);
+  }
+  20% {
+    left: calc(var(--leftRoll) + 50px);
+  }
+  30% {
+    left: calc(var(--leftRoll) + 100px);
+  }
+  40% {
+    left: calc(var(--leftRoll) + 150px);
+  }
+  50% {
+    left: calc(var(--leftRoll) + 200px);
+  }
+  60% {
+    left: calc(var(--leftRoll) + 240px);
+  }
+  100% {
+    left: calc(var(--leftRoll) + 240px);
+  }
+}
+@keyframes hide {
+  10% {
+    left: var(--leftCover);
+  }
+  20% {
+    left: calc(var(--leftCover) + 51px);
+  }
+  30% {
+    left: calc(var(--leftCover) + 101px);
+  }
+  40% {
+    left: calc(var(--leftCover) + 151px);
+  }
+  50% {
+    left: calc(var(--leftCover) + 201px);
+  }
+  60% {
+    left: calc(var(--leftCover) + 241px);
+  }
+  100% {
+    left: calc(var(--leftCover) + 241px);
+  }
+}
