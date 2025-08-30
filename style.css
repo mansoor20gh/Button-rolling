@@ -32,10 +32,31 @@ html {
   text-align: right;
   color: var(--backgroundColor);
   cursor: pointer;
-  transition: all 5s linear;
   position: relative;
 }
-#one {
+
+@keyframes rotateBtn {
+  5% {
+    transform: rotate(-10deg);
+  }
+  10% {
+    transform: rotate(-20deg);
+  }
+  15% {
+    transform: rotate(-30deg);
+  }
+  20% {
+    transform: rotate(-40deg);
+  }
+  25% {
+    transform: rotate(-50deg);
+  }
+  100% {
+    transform: rotate(-50deg);
+  }
+}
+
+#roll {
   display: inline-block;
   top: 10px;
   left: var(--leftRoll);
@@ -49,7 +70,7 @@ html {
   position: absolute;
   animation: move 10s ease forwards 1;
 }
-#one::before {
+#roll::before {
   content: " ";
   position: absolute;
   top: 5.3px;
@@ -59,7 +80,7 @@ html {
   border-radius: 50%;
   background: var(--backgroundColor);
 }
-#one::after {
+#roll::after {
   content: " ";
   left: 1px;
   top: -19px;
@@ -81,6 +102,7 @@ html {
   position: absolute;
   animation: hide 10s ease forwards 1;
 }
+
 #cover::after {
   content: " ";
   transform: rotate(-18deg);
@@ -104,6 +126,73 @@ html {
     0 0
   );
 }
+#cover.rotate::after {
+  transform: rotate(-18deg);
+  left: 316px;
+  top: 33px;
+  animation: rotateCoverAfter 10s linear forwards 1;
+}
+
+@keyframes rotateCoverAfter {
+  5% {
+    transform: rotate(-23deg);
+    left: 317px;
+  }
+  10% {
+    transform: rotate(-23deg);
+    left: 317px;
+  }
+  15% {
+    transform: rotate(-20deg);
+    left: 317px;
+  }
+  20% {
+    transform: rotate(-15deg);
+    left: 317px;
+  }
+  25% {
+    transform: rotate(-19deg);
+    left: 317px;
+  }
+  100% {
+    transform: rotate(-19deg);
+    left: 317px;
+  }
+}
+
+@keyframes rotateCover {
+  5% {
+    transform: rotate(-10deg);
+    top: 355px;
+    left: calc(var(--leftCover) + 242px);
+  }
+  10% {
+    transform: rotate(-20deg);
+    top: 369px;
+    left: calc(var(--leftCover) + 245px);
+  }
+  15% {
+    transform: rotate(-30deg);
+    top: 381px;
+    left: calc(var(--leftCover) + 251px);
+  }
+  20% {
+    transform: rotate(-40deg);
+    top: 392px;
+    left: calc(var(--leftCover) + 258px);
+  }
+  25% {
+    transform: rotate(-50deg);
+    top: 402px;
+    left: calc(var(--leftCover) + 269px);
+  }
+  100% {
+    transform: rotate(-50deg);
+    top: 402px;
+    left: calc(var(--leftCover) + 269px);
+  }
+}
+
 @keyframes move {
   10% {
     left: var(--leftRoll);
