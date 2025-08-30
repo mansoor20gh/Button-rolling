@@ -5,6 +5,7 @@ body {
   align-content: center;
   height: 99%;
   background-color: var(--backgroundColor);
+  overflow: hidden;
 }
 html {
   height: 99%;
@@ -20,6 +21,7 @@ html {
   --sizeTitleAbout: 2vw;
   --leftCover: 288px;
   --leftRoll: 0px;
+  --defaultTopBackAnimation: 421px;
 }
 #join-btn {
   background-color: var(--backgroundBox);
@@ -33,39 +35,6 @@ html {
   color: var(--backgroundColor);
   cursor: pointer;
   position: relative;
-}
-
-@keyframes rotateBtn {
-  5% {
-    transform: rotate(-10deg);
-  }
-  10% {
-    transform: rotate(-20deg);
-  }
-  15% {
-    transform: rotate(-30deg);
-  }
-  20% {
-    transform: rotate(-40deg);
-  }
-  25% {
-    transform: rotate(-50deg);
-  }
-  30% {
-    transform: rotate(-60deg);
-  }
-  35% {
-    transform: rotate(-70deg);
-  }
-  40% {
-    transform: rotate(-80deg);
-  }
-  45% {
-    transform: rotate(-90deg);
-  }
-  100% {
-    transform: rotate(-90deg);
-  }
 }
 
 #roll {
@@ -145,6 +114,86 @@ html {
   animation: rotateCoverAfter 2s linear forwards 1;
 }
 
+@keyframes move {
+  40% {
+    left: var(--leftRoll);
+  }
+  50% {
+    left: calc(var(--leftRoll) + 50px);
+  }
+  60% {
+    left: calc(var(--leftRoll) + 100px);
+  }
+  70% {
+    left: calc(var(--leftRoll) + 150px);
+  }
+  80% {
+    left: calc(var(--leftRoll) + 200px);
+  }
+  90% {
+    left: calc(var(--leftRoll) + 240px);
+  }
+  100% {
+    left: calc(var(--leftRoll) + 240px);
+  }
+}
+@keyframes hide {
+  40% {
+    left: var(--leftCover);
+  }
+  50% {
+    left: calc(var(--leftCover) + 51px);
+  }
+  60% {
+    left: calc(var(--leftCover) + 101px);
+  }
+  70% {
+    left: calc(var(--leftCover) + 151px);
+  }
+  80% {
+    left: calc(var(--leftCover) + 201px);
+  }
+  90% {
+    left: calc(var(--leftCover) + 241px);
+  }
+  100% {
+    left: calc(var(--leftCover) + 241px);
+  }
+}
+
+@keyframes rotateBtn {
+  5% {
+    transform: rotate(-10deg);
+  }
+  10% {
+    transform: rotate(-20deg);
+  }
+  15% {
+    transform: rotate(-30deg);
+  }
+  20% {
+    transform: rotate(-40deg);
+  }
+  25% {
+    transform: rotate(-50deg);
+  }
+  30% {
+    transform: rotate(-60deg);
+  }
+  35% {
+    transform: rotate(-70deg);
+  }
+  40% {
+    transform: rotate(-80deg);
+  }
+  45% {
+    transform: rotate(-90deg);
+  }
+  100% {
+    transform: rotate(-90deg);
+  }
+}
+
 @keyframes rotateCoverAfter {
   5% {
     transform: rotate(-23deg);
@@ -174,11 +223,11 @@ html {
     transform: rotate(-15deg);
     left: 317px;
   }
-  40%{
+  40% {
     transform: rotate(-18deg);
     left: 317px;
   }
-  45%{
+  45% {
     transform: rotate(-15deg);
     left: 317px;
   }
@@ -241,49 +290,53 @@ html {
   }
 }
 
-@keyframes move {
+@keyframes backRoll {
+  5% {
+    left: 240px;
+  }
   10% {
-    left: var(--leftRoll);
+    left: 200px;
   }
   20% {
-    left: calc(var(--leftRoll) + 50px);
+    left: 150px;
   }
   30% {
-    left: calc(var(--leftRoll) + 100px);
+    left: 100px;
   }
   40% {
-    left: calc(var(--leftRoll) + 150px);
+    left: 50px;
   }
   50% {
-    left: calc(var(--leftRoll) + 200px);
-  }
-  60% {
-    left: calc(var(--leftRoll) + 240px);
+    left: 0px;
   }
   100% {
-    left: calc(var(--leftRoll) + 240px);
+    left: 0px;
   }
 }
-@keyframes hide {
+
+@keyframes backCover {
   10% {
-    left: var(--leftCover);
+    top: calc(var(--defaultTopBackAnimation) + 50px);
+    left: calc(var(--leftCover) + 320px);
   }
   20% {
-    left: calc(var(--leftCover) + 51px);
+    top: calc(var(--defaultTopBackAnimation) + 100px);
+    left: calc(var(--leftCover) + 320px);
   }
   30% {
-    left: calc(var(--leftCover) + 101px);
+    top: calc(var(--defaultTopBackAnimation) + 150px);
+    left: calc(var(--leftCover) + 320px);
   }
   40% {
-    left: calc(var(--leftCover) + 151px);
+    top: calc(var(--defaultTopBackAnimation) + 200px);
+    left: calc(var(--leftCover) + 320px);
   }
   50% {
-    left: calc(var(--leftCover) + 201px);
-  }
-  60% {
-    left: calc(var(--leftCover) + 241px);
+    top: calc(var(--defaultTopBackAnimation) + 240px);
+    left: calc(var(--leftCover) + 320px);
   }
   100% {
-    left: calc(var(--leftCover) + 241px);
+    top: calc(var(--defaultTopBackAnimation) + 240px);
+    left: calc(var(--leftCover) + 320px);
   }
 }
